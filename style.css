@@ -1,0 +1,73 @@
+@font-face{font-family:Romance;src:url(3.woff);font-display:swap}
+@font-face{font-family:Manrope;src:url(5.woff);font-display:swap}
+@font-face{font-family:Ink;src:url(6.woff);font-display:swap}
+*{box-sizing:border-box}
+:root{color:#302443;font:100% Manrope,Arial,sans-serif;background:#c3b4f2}
+body,h1,h2{margin:0}
+main{height:100vh;height:100svh;height:100dvh;min-height:31rem;position:relative;isolation:isolate;overflow:hidden;background:url(evening.webp) center /100% 100% no-repeat}
+main:before,.sky{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+main:before{background:linear-gradient(0deg,#140f30c7,transparent 21%),radial-gradient(ellipse 52% 55% at 26% 47%,#fff5fb50,transparent)}
+header{display:flex;align-items:center;justify-content:space-between;position:absolute;inset:max(4.4%,env(safe-area-inset-top)) 5.2% auto}
+.brand{font:2.1rem Ink,cursive;display:flex;align-items:center;gap:12px;transform:rotate(-3deg)}
+.brand svg{width:1.13em;transform:rotate(-4deg)}
+button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;font:inherit;border:none;color:inherit;transition:background .3s,transform .3s,box-shadow .3s;border-radius:4rem}
+button:focus-visible{outline:3px solid #ca3058;outline-offset:4px}
+#sound{font-size:.925rem;background:#fff9ff60;backdrop-filter:blur(16px);border:1px solid #ffffff94;padding:0 21px;height:46px}
+.wave{display:flex;align-items:center;gap:2px;height:20px}
+.wave i{width:2px;border-radius:4px;background:currentColor;height:6px;animation:beat .65s infinite alternate paused}
+.wave i:nth-child(2){height:13px;animation-delay:-.55s}
+.wave i:nth-child(3){height:19px;animation-delay:-.15s}
+.wave i:nth-child(4){height:11px;animation-delay:-.35s}
+.wave i:nth-child(5){height:8px;animation-delay:-.4s}
+#sound[aria-pressed=true] .wave i{animation-play-state:running}
+#sound[aria-pressed=true]{background:#fffaf0bf}
+@keyframes beat{to{transform:scaleY(.28)}}
+.message{position:absolute;top:48.6%;left:10%;transform:translateY(-50%)}
+h1{font:normal min(6.15vw,10.6vh,7.75rem)/.99 Romance,Georgia,serif;letter-spacing:-.043em}
+h1 span{display:flex;align-items:center;gap:.22em;font:normal .94em/1.1 Ink,cursive;letter-spacing:-.046em;color:#b02b53;transform:rotate(-3deg);margin:.1em 0 0 -.03em}
+h1 svg{width:.74em;overflow:visible;transform:rotate(12deg);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{40%,60%{scale:1}50%{scale:1.09}}
+#open{background:#392942;color:#fff9fc;font-size:clamp(1rem,1.22vw,1.24rem);padding:0 2.05em;height:3.55em;box-shadow:0 9px 28px #5d1d4838;margin-top:clamp(1.7rem,5.2vh,4rem)}
+#open svg{width:1.35em}
+@media (hover:hover){#open:hover{transform:translateY(-3px);background:#502e52;box-shadow:0 14px 34px #5d1d4855}#sound:hover,#close:hover{background:#fffc}}
+button:active{transform:scale(.97)}
+footer{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:1.35rem;left:50%;transform:translateX(-50%);color:white;text-shadow:0 1px 5px #1e102e,0 0 15px #1e102e;white-space:nowrap}
+.city{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:1rem}
+time{font-size:1.32rem;letter-spacing:.045em;font-variant-numeric:tabular-nums}
+.route{width:clamp(120px,15vw,285px);filter:drop-shadow(0 1px 4px #391a3e)}
+.spark{position:absolute;display:block;width:var(--size);height:var(--size);background:white;clip-path:polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%);animation:glow 4s infinite ease-in-out}
+@keyframes glow{0%,100%{opacity:.08;scale:.52}50%{opacity:.95;scale:1.1}}
+.petal{position:absolute;top:-30px;width:17px;height:10px;border-radius:95% 0 90% 0;background:linear-gradient(25deg,#f980ac,#ffe8f0);box-shadow:0 0 2px #fab2c9;animation:fall 17s linear infinite;opacity:.72}
+@keyframes fall{0%{translate:0 0;transform:rotate(40deg)}35%{translate:-11vw 36vh;transform:rotate(180deg) rotateY(65deg)}70%{translate:-9vw 73vh;transform:rotate(275deg) rotateY(-35deg)}100%{translate:-22vw 108vh;transform:rotate(470deg)}}
+dialog{background:linear-gradient(140deg,#fffdfa,#fff2f4);color:#392942;width:min(92vw,34rem);border:1px solid #fff9;border-radius:22px;padding:0;box-shadow:0 20px 70px #12092740;max-height:90svh}
+dialog[open]{animation:appear .38s ease-out}
+dialog::backdrop{background:#23153464;backdrop-filter:blur(9px)}
+@keyframes appear{from{transform:translateY(25px) rotate(-2deg);opacity:0}}
+article{padding:clamp(1.5rem,5vw,3rem);font:1.145rem/1.55 Georgia,serif}
+h2,.signature{font:2.55rem Ink,cursive;color:#ab3153}
+.signature{font-size:1.85rem;text-align:right;padding-top:.45rem;transform:rotate(-3deg)}
+#close{background:transparent;position:absolute;right:9px;top:9px;width:44px;height:44px}
+#close svg{width:23px}
+@media(min-aspect-ratio:2/1){main{background-size:cover;background-position:center 42%}h1{font-size:10vh}}
+@media(min-aspect-ratio: 1/1) and (max-aspect-ratio: 7/5){main{background-size:125% 100%;background-position:72% center}.message{left:6.5%}h1{font-size:6.65vw}}
+@media(max-aspect-ratio: 1/1){
+main{background-image:url(portrait.webp);min-height:36rem}
+header{inset:max(3%,env(safe-area-inset-top)) 5.5% auto}
+.brand{font-size:1.63rem;gap:7px}
+#sound{height:40px;padding:0 15px;font-size:.875rem;gap:8px}
+.message{top:31%;left:0;width:100%;text-align:center}
+h1{font-size:min(11.9vw,6.65svh);line-height:1}
+h1 span{justify-content:center;margin-top:.17em}
+#open{margin:3.6svh auto 0;height:3.25em;padding:0 1.65em;font-size:1rem}
+footer{gap:3.3vw;bottom:max(3.6%,env(safe-area-inset-bottom))}
+.city{font-size:clamp(.875rem,3.55vw,1.08rem)}
+time{font-size:1.15rem}
+.route{width:21vw}
+article{font-size:1.05rem}
+h2{font-size:2rem}
+.signature{font-size:1.55rem}
+}
+@media(min-aspect-ratio:2/3) and (max-aspect-ratio:1/1){main{background-size:100% 132%;background-position:50% 73%}.message{left:6%;width:fit-content;text-align:left;top:34%}#open{margin-left:0}h1{font-size:7.4vw}}
+@media(max-width:355px){.route{width:15vw}footer{gap:2.4vw}.brand{font-size:1.4rem}}
+@media(max-height:540px) and (orientation:landscape){main{min-height:22rem}.brand{font-size:1.5rem}header{top:3%}#sound{height:37px}.city{font-size:.875rem}time{font-size:1rem}#open{margin-top:1rem;height:2.8em;padding:0 1.3em}h1{font-size:10vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
